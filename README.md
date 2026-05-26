@@ -1,16 +1,89 @@
-# React + Vite
+# React Product Search Bug Fix
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React project focused on debugging and fixing stale state issues in a product search feature.
 
-Currently, two official plugins are available:
+## Project Goal
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This project was created as a debugging case study.
 
-## React Compiler
+The goal was to:
+- build a React product search feature
+- reproduce a realistic stale state bug
+- debug the issue
+- identify the root cause
+- implement a cleaner fix
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## The Bug
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The original implementation stored filtered products inside component state and updated them using `useEffect`.
+
+Because the effect dependency array was incorrect, the filtered results became stale and did not update when the search input changed.
+
+### Broken Behavior
+
+- Search input updated correctly
+- Product list failed to refresh properly
+- UI displayed stale results
+
+---
+
+## Root Cause
+
+The filtering logic depended on the `search` value, but the `useEffect` only ran once during initial render.
+
+This caused the filtered product state to become unsynchronized from the current search input.
+
+---
+
+## Fix Applied
+
+The unnecessary filtered state was removed.
+
+Instead of synchronizing separate state with `useEffect`, the filtered product list is now derived directly from the current search value during render.
+
+This simplified the logic and removed the stale state issue.
+
+---
+
+## Skills Demonstrated
+
+- React fundamentals
+- useState
+- useEffect debugging
+- State synchronization debugging
+- Derived state vs stored state
+- Debugging stale UI issues
+- Frontend problem solving
+
+---
+
+## Screenshots
+
+### Broken Search Behavior
+
+![Broken Search Behavior](./portfolio-assets/02-broken-search-filter.png)
+
+### Fixed Search Behavior
+
+![Fixed Search Behavior](./portfolio-assets/03-fixed-search-filter-mac.png)
+![Fixed Search Behavior](./portfolio-assets/03-fixed-search-filter-iphone.png)
+
+---
+
+## Tech Used
+
+- React
+- JavaScript
+- CSS
+- Vite
+
+---
+
+## Run Locally
+
+```bash
+npm install
+npm run dev
+```
