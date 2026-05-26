@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import './App.css'
 
 const products = [
@@ -11,15 +11,10 @@ const products = [
 
 function App() {
   const [search, setSearch] = useState('')
-  const [filteredProducts, setFilteredProducts] = useState(products)
 
-  useEffect(() => {
-    setFilteredProducts(
-      products.filter((product) =>
-        product.name.toLowerCase().includes(search.toLowerCase())
-      )
-    )
-  }, [])
+  const filteredProducts = products.filter((product) =>
+    product.name.toLowerCase().includes(search.toLowerCase())
+  )
 
   return (
     <div className="app">
